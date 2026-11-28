@@ -25,6 +25,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
       const service = document.getElementById("projectService").value;
       const category = document.getElementById("serviceCategory").value;
       const country = document.getElementById("clientCountry").value;
+      const timeline = document.getElementById("projectTimeline").value;
+
       const details = document.getElementById("projectDetails").value.trim();
 
       return `Hello NexOrbit,
@@ -43,6 +45,7 @@ Country: ${country}
 Service: ${service}
 
 Category: ${category || "Not specified"}
+Preferred timeline: ${timeline || "Flexible / not specified"}
 
 
 
