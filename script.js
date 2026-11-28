@@ -316,6 +316,12 @@ ${details}`;
 
     }
 
+    // Hide category cards after the client chooses a category, and restore them if cleared.
+    serviceCategory.addEventListener("change", () => {
+      const hasCategories = (serviceCategories[projectService.value] || []).length > 0;
+      serviceCategoryPreview.hidden = !hasCategories || Boolean(serviceCategory.value);
+    });
+
     projectService.addEventListener("change", updateServiceCategories);
 
     // Initialize the dependent category list and cards on page load.
