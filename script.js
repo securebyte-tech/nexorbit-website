@@ -16,7 +16,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
     const inquiryForm = document.getElementById("inquiryForm");
 
-    function getInquiryMessage() {
+    function getInquiryMessage(forWhatsApp = false) {
 
       const name = document.getElementById("clientName").value.trim();
 
@@ -35,16 +35,16 @@ document.getElementById("year").textContent = new Date().getFullYear();
         "",
         "I'd like to discuss a project.",
         "",
-        `Name: ${name}`,
+        `${forWhatsApp ? "*Name:*" : "Name:"} ${name}`,
         "",
-        `Email: ${email}`,
-        `Country: ${countryLabel}`,
+        `${forWhatsApp ? "*Email:*" : "Email:"} ${email}`,
+        `${forWhatsApp ? "*Country:*" : "Country:"} ${countryLabel}`,
         "",
-        `Service: ${service}`,
-        `Category: ${category || "Not specified"}`,
-        `Preferred timeline: ${timeline || "Flexible / not specified"}`,
+        `${forWhatsApp ? "*Service:*" : "Service:"} ${service}`,
+        `${forWhatsApp ? "*Category:*" : "Category:"} ${category || "Not specified"}`,
+        `${forWhatsApp ? "*Preferred timeline:*" : "Preferred timeline:"} ${timeline || "Flexible / not specified"}`,
         "",
-        "Project details:",
+        forWhatsApp ? "*Project details:*" : "Project details:",
         "",
         details
       ];
@@ -70,7 +70,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
       if (!inquiryForm.reportValidity()) return;
 
-      const message = encodeURIComponent(getInquiryMessage());
+      const message = encodeURIComponent(getInquiryMessage(true));
 
       window.open(`https://wa.me/923390102726?text=${message}`, "_blank", "noopener,noreferrer");
 
