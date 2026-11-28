@@ -29,29 +29,26 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
       const details = document.getElementById("projectDetails").value.trim();
 
-      return `Hello NexOrbit,
-
-
-
-I'd like to discuss a project.
-
-
-
-Name: ${name}
-
-Email: ${email}
-Country: ${country}
-
-Service: ${service}
-
-Category: ${category || "Not specified"}
-Preferred timeline: ${timeline || "Flexible / not specified"}
-
-
-
-Project details:
-
-${details}`;
+      const countryLabel = country === "International" ? "Foreigners" : country;
+      const messageLines = [
+        "Hello NexOrbit,",
+        "",
+        "I'd like to discuss a project.",
+        "",
+        `Name: ${name}`,
+        "",
+        `Email: ${email}`,
+        `Country: ${countryLabel}`,
+        "",
+        `Service: ${service}`,
+        `Category: ${category || "Not specified"}`,
+        `Preferred timeline: ${timeline || "Flexible / not specified"}`,
+        "",
+        "Project details:",
+        "",
+        details
+      ];
+      return messageLines.join("\n");
 
     }
 
