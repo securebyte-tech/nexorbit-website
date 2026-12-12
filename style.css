@@ -571,3 +571,16 @@
 .business-faq-cta p{color:var(--muted);font-size:.92rem;margin-top:4px}
 @media(max-width:900px){.business-faq-grid{grid-template-columns:1fr;max-width:740px;margin:auto}.business-faq-group{margin-bottom:8px}}
 @media(max-width:560px){.business-faq-cta .btn{width:100%}}
+
+/* Social profile links: verified account handles only */
+.footer-social{flex:1 1 100%;padding-top:20px;margin-top:4px;border-top:1px solid var(--line)}
+.footer-social h2{font-size:1.1rem;color:var(--text);margin-bottom:3px}
+.footer-social p{color:var(--muted);font-size:.85rem;margin-bottom:14px}
+.footer-social-links{display:flex;flex-wrap:wrap;gap:10px}
+.footer-social-links a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:.85rem;font-weight:600;transition:border-color .2s,color .2s}
+.footer-social-links svg{width:20px;height:20px;color:var(--cyan);flex:none}
+.footer-social-links a:hover{border-color:var(--cyan);color:var(--cyan)}
+.footer-social-links a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.social-external{color:var(--muted);font-size:.8rem}
+@media(max-width:480px){.footer-social-links{gap:8px}.footer-social-links a{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.footer-social-links a{transition:none}}
