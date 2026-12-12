@@ -41,6 +41,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
         `${forWhatsApp ? "*Country:*" : "Country:"} ${countryLabel}`,
         "",
         `${forWhatsApp ? "*Service:*" : "Service:"} ${service}`,
+        ...((document.getElementById("projectPackage")?.value && !document.getElementById("projectPackage")?.disabled) ? [`${forWhatsApp ? "*Package:*" : "Package:"} ${document.getElementById("projectPackage").value}`] : []),
         `${forWhatsApp ? "*Category:*" : "Category:"} ${category || "Not specified"}`,
         `${forWhatsApp ? "*Preferred timeline:*" : "Preferred timeline:"} ${timeline || "Flexible / not specified"}`,
         "",
@@ -503,4 +504,42 @@ document.getElementById("year").textContent = new Date().getFullYear();
    serviceSelect.value = selectedService;
    serviceSelect.dispatchEvent(new Event("change"));
  }
+}
+
+// Display package preference only when arriving from a valid service package link.
+{
+  const params = new URLSearchParams(window.location.search);
+  const requestedService = params.get("service");
+  const requestedPackage = params.get("package");
+  const allowedPackages = ["Starter", "Professional", "Enterprise"];
+  const allowedServices = ["Web Development", "Graphic Design", "Software Development", "AI Automation", "Cybersecurity", "IT Support"];
+  const service = document.getElementById("projectService");
+  if (service && allowedServices.includes(requestedService) && service.value === requestedService && allowedPackages.includes(requestedPackage)) {
+    const field = document.createElement("div");
+    field.className = "field full";
+    const label = document.createElement("label");
+    label.htmlFor = "projectPackage";
+    label.textContent = "Preferred package (optional)";
+    const select = document.createElement("select");
+    select.id = "projectPackage";
+    select.name = "projectPackage";
+    ["", ...allowedPackages].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value || "Not specified";
+      select.append(option);
+    });
+    select.value = requestedPackage;
+    const note = document.createElement("p");
+    note.className = "form-note";
+    note.textContent = "Your package is a scope preference, not a confirmed quotation.";
+    field.append(label, select, note);
+    service.closest(".field").after(field);
+    service.addEventListener("change", () => {
+      const valid = service.value === requestedService;
+      field.hidden = !valid;
+      select.disabled = !valid;
+      if (!valid) select.value = "";
+    });
+  }
 }
