@@ -572,7 +572,7 @@
 @media(max-width:900px){.business-faq-grid{grid-template-columns:1fr;max-width:740px;margin:auto}.business-faq-group{margin-bottom:8px}}
 @media(max-width:560px){.business-faq-cta .btn{width:100%}}
 
-/* Social profile links: verified account handles only */
+/* Social profile links */
 .footer-social{flex:1 1 100%;padding-top:20px;margin-top:4px;border-top:1px solid var(--line)}
 .footer-social h2{font-size:1.1rem;color:var(--text);margin-bottom:3px}
 .footer-social p{color:var(--muted);font-size:.85rem;margin-bottom:14px}
