@@ -553,3 +553,21 @@
 @media(max-width:1100px){.scope-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scope-demo{flex-direction:column;align-items:flex-start}.scope-demo-actions{width:100%}}
 @media(max-width:600px){.scope-grid{grid-template-columns:1fr;gap:12px}.scope-card{padding:23px}.scope-demo{padding:22px}.scope-demo-actions{flex-direction:column}.scope-demo-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.scope-card{transition:none}}
+
+/* General business FAQ, native accessible accordions */
+.business-faq{background:linear-gradient(180deg,var(--bg),#071326,var(--bg))}
+.business-faq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.business-faq-group{display:grid;gap:12px;min-width:0}
+.business-faq-group h3{font-size:1.15rem;color:var(--cyan);margin-bottom:4px}
+.business-faq details{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.business-faq details[open]{border-color:#168bff}
+.business-faq summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:16px;font-size:.93rem;font-weight:700;line-height:1.5}
+.business-faq summary::-webkit-details-marker{display:none}
+.business-faq summary::after{content:"+";font-size:1.25rem;color:var(--cyan);flex-shrink:0;line-height:1}
+.business-faq details[open] summary::after{content:"−"}
+.business-faq summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px;border-radius:10px}
+.business-faq details p{color:var(--muted);font-size:.88rem;line-height:1.7;padding:0 16px 16px}
+.business-faq-cta{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.business-faq-cta p{color:var(--muted);font-size:.92rem;margin-top:4px}
+@media(max-width:900px){.business-faq-grid{grid-template-columns:1fr;max-width:740px;margin:auto}.business-faq-group{margin-bottom:8px}}
+@media(max-width:560px){.business-faq-cta .btn{width:100%}}
