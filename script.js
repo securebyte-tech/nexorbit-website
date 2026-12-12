@@ -494,3 +494,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
       });
 
     });
+
+// Preselect a recognized service when arriving from a service page.
+{
+ const selectedService = new URLSearchParams(window.location.search).get("service");
+ const serviceSelect = document.getElementById("projectService");
+ if (selectedService && serviceSelect && Array.from(serviceSelect.options).some(option => option.value === selectedService)) {
+   serviceSelect.value = selectedService;
+   serviceSelect.dispatchEvent(new Event("change"));
+ }
+}

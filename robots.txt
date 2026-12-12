@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nexorbit.tech/sitemap.xml
