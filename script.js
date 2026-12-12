@@ -63,7 +63,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
       const body = encodeURIComponent(getInquiryMessage());
 
-      window.location.href = `mailto:nexorbit.business@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:contact@nexorbit.tech?subject=${subject}&body=${body}`;
 
     });
 
