@@ -37,3 +37,18 @@
 @media(max-width:600px){.food .wrap{width:calc(100% - 28px)}.food .nav{padding:14px 0}.food .navlinks{gap:0 14px}.food .navlinks a{font-size:.82rem;min-height:44px}.food .hero{padding:22px;gap:20px;border-radius:18px}.food .hero h1{font-size:clamp(2.2rem,9vw,3.3rem);margin:12px 0 18px}.food .hero-photo{height:230px;border-radius:12px}.food .grid,.food .feature-grid,.food .extra-controls{grid-template-columns:minmax(0,1fr)}.food .item .photo-tile{aspect-ratio:16/10}.food .ambience .photo-tile{height:220px}.food .flow,.food .feature{padding:18px}.food .feature.photo-tile{padding:0}.food #map-slot iframe{height:250px}.food .sticky-cta{bottom:calc(8px + env(safe-area-inset-bottom));gap:8px}.food .sticky-cta .btn{font-size:.85rem;padding:10px 8px}.food #contact .btn{display:flex;margin:10px 0 0;width:100%}}
 @media(max-width:360px){.food .hero{padding:17px}.food .navlinks{gap:0 10px}.food .sticky-cta .btn{font-size:.77rem}}
 @media print{.food .sticky-cta{display:none}}
+/* Media uses normal document flow, not absolute full-viewport positioning. */
+.food .restaurant-hero-media,.food .restaurant-menu-media,.food .restaurant-location-media{display:grid;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;overflow:hidden;min-width:0;width:100%;max-width:100%;background:var(--hero);border-radius:14px;align-content:start}
+.food .restaurant-hero-media{border:1px solid var(--line)}
+.food .restaurant-hero-media>img,.food .restaurant-menu-media>img,.food .restaurant-location-media>img{display:block;position:static;inset:auto;width:100%;max-width:100%;min-width:0;height:auto;object-fit:cover;object-position:center;grid-area:1/1;align-self:start}
+.food .restaurant-hero-media>img{aspect-ratio:4/3}
+.food .restaurant-menu-media{border-radius:0;aspect-ratio:4/3}
+.food .restaurant-menu-media>img{aspect-ratio:4/3}
+.food .restaurant-location-media{border:1px solid var(--line);align-self:start}
+.food .restaurant-location-media>img{aspect-ratio:16/11}
+.food .restaurant-menu-media>.photo-badge{grid-area:1/1;align-self:start;justify-self:start;position:static;z-index:1;margin:12px;background:var(--panel);color:var(--ink);font-size:.75rem;padding:5px 9px;border-radius:7px;font-weight:700}
+.food .restaurant-hero-media>.art-label{grid-area:1/1;position:static;align-self:end;justify-self:start;z-index:1;margin:12px;background:var(--panel);padding:5px 9px;border-radius:6px;font-size:.65rem}
+.food .hero{position:relative;overflow:hidden}
+.food .ambience .feature{align-self:start}
+@media(max-width:960px){.food .restaurant-hero-media>img{aspect-ratio:16/9}}
+@media(max-width:600px){.food .restaurant-hero-media>img,.food .restaurant-menu-media,.food .restaurant-menu-media>img{aspect-ratio:16/10}.food .restaurant-location-media>img{aspect-ratio:16/10}}
