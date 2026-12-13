@@ -1,0 +1,39 @@
+/* Local Ember & Oak overrides. Shared demo styles remain untouched. */
+.food .wrap{width:min(1160px,calc(100% - 48px))}
+.food .nav{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px;padding:22px 0}
+.food .navlinks{min-width:0;display:flex;justify-content:flex-end;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.food .navlinks a{display:flex;align-items:center;min-height:44px;white-space:normal}
+.food .brand{white-space:nowrap}
+.food .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding:clamp(24px,4.5vw,60px);gap:clamp(20px,3vw,40px);align-items:center}
+.food .hero h1{font-size:clamp(2.5rem,5vw,4.7rem);max-width:12ch;overflow-wrap:normal}
+.food .hero>*,.food .grid>*,.food .feature-grid>*,.food .flow>*,.food .ambience>*,.food .controls>*{min-width:0}
+.food .hero-photo{display:block;width:100%;height:clamp(280px,34vw,410px);min-height:0;position:relative}
+.food .hero-photo img,.food .photo-tile img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:cover}
+.food .hero-photo .art-label{max-width:calc(100% - 32px);font-size:.65rem}
+.food .section{padding:clamp(32px,5vw,60px) 0;scroll-margin-top:20px}
+.food .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:14px}
+.food .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.food .item .photo-tile{height:auto;aspect-ratio:4/3;min-height:0}
+.food .itembody{padding:clamp(15px,2vw,22px)}
+.food .item h3,.food .item p,.food .feature,.food .controls label{overflow-wrap:anywhere}
+.food .item-actions .btn{width:100%;white-space:normal;text-align:center}
+.food .filters{gap:8px;margin:20px 0 12px}
+.food .ambience{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.food .ambience .photo-tile{height:auto;min-height:300px}
+.food .ambience .feature:not(.photo-tile){display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.food #map-slot{width:100%;min-width:0}
+.food #map-slot:empty{display:none}
+.food #map-slot iframe{display:block;width:100%;height:300px;border:0;border-radius:10px}
+.food .flow{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:start}
+.food .controls{min-width:0;grid-template-columns:minmax(0,1fr)}
+.food .controls input,.food .controls select,.food .controls button{width:100%;max-width:100%;min-width:0;min-height:44px}
+.food .controls input[type=date]{display:block;-webkit-appearance:none;appearance:none}
+.food .extra-controls{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+.food .extra-controls #food-order,.food .extra-controls .result{grid-column:1/-1}
+.food #contact .btn{margin:12px 8px 0 0}
+.food .sticky-cta{position:sticky;bottom:12px;width:min(100%,520px);gap:10px;margin:12px auto 28px;padding:10px;flex-wrap:nowrap;z-index:4}
+.food .sticky-cta .btn{flex:1 1 0;min-width:0;text-align:center;white-space:normal}
+@media(max-width:960px){.food .nav{grid-template-columns:1fr;gap:8px}.food .navlinks{justify-content:flex-start}.food .hero{grid-template-columns:minmax(0,1fr)}.food .hero h1{max-width:15ch}.food .hero-photo{height:clamp(250px,45vw,370px)}.food .grid,.food .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.food .ambience,.food .flow{grid-template-columns:minmax(0,1fr)}.food .ambience .photo-tile{height:300px;min-height:0}}
+@media(max-width:600px){.food .wrap{width:calc(100% - 28px)}.food .nav{padding:14px 0}.food .navlinks{gap:0 14px}.food .navlinks a{font-size:.82rem;min-height:44px}.food .hero{padding:22px;gap:20px;border-radius:18px}.food .hero h1{font-size:clamp(2.2rem,9vw,3.3rem);margin:12px 0 18px}.food .hero-photo{height:230px;border-radius:12px}.food .grid,.food .feature-grid,.food .extra-controls{grid-template-columns:minmax(0,1fr)}.food .item .photo-tile{aspect-ratio:16/10}.food .ambience .photo-tile{height:220px}.food .flow,.food .feature{padding:18px}.food .feature.photo-tile{padding:0}.food #map-slot iframe{height:250px}.food .sticky-cta{bottom:calc(8px + env(safe-area-inset-bottom));gap:8px}.food .sticky-cta .btn{font-size:.85rem;padding:10px 8px}.food #contact .btn{display:flex;margin:10px 0 0;width:100%}}
+@media(max-width:360px){.food .hero{padding:17px}.food .navlinks{gap:0 10px}.food .sticky-cta .btn{font-size:.77rem}}
+@media print{.food .sticky-cta{display:none}}
