@@ -95,3 +95,13 @@
 @media(max-width:740px){.sw-overview-bottom{grid-template-columns:1fr}}
 @media(max-width:560px){.software-page #solutions .services-grid{grid-template-columns:1fr}.sw-hero .hero-actions{flex-direction:column}.sw-hero .hero-actions .btn{width:100%}.sw-hero-preview{padding:11px}.sw-kpi-grid{grid-template-columns:1fr}.sw-demo-app [role="tabpanel"]{padding:17px 12px}.sw-tabs{padding:9px 10px 0;gap:3px}.sw-tabs button{padding:10px 12px}.sw-flow-illustration{gap:6px}.sw-flow-illustration span{padding:8px;font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.sw-solution{transition:none!important}}
+
+/* Actual editorial photos on all six software solution cards. */
+.software-page #solutions .sw-card-photo{position:relative;width:100%;height:180px;overflow:hidden;background:linear-gradient(130deg,#102f4e,#081c32);isolation:isolate}
+.software-page #solutions .sw-card-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .3s ease;filter:saturate(.95) contrast(1.04)}
+.software-page #solutions .sw-card-photo::after{content:"";position:absolute;inset:42% 0 0;z-index:0;background:linear-gradient(transparent,rgba(3,15,29,.87));pointer-events:none}
+.software-page #solutions .sw-card-photo-label{position:absolute;z-index:1;bottom:12px;left:17px;right:10px;color:#e9faff;font-weight:800;font-size:.7rem;letter-spacing:.105em;text-shadow:0 2px 8px #061425}
+.software-page #solutions .sw-solution:hover .sw-card-photo img{transform:scale(1.045)}
+@media(max-width:760px){.software-page #solutions .sw-card-photo{height:190px}}
+@media(max-width:560px){.software-page #solutions .sw-card-photo{height:200px}}
+@media(prefers-reduced-motion:reduce){.software-page #solutions .sw-card-photo img{transition:none}.software-page #solutions .sw-solution:hover .sw-card-photo img{transform:none}}
