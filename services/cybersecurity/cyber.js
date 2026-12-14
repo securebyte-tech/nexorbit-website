@@ -26,6 +26,16 @@
       tab.tabIndex = active ? 0 : -1;
     });
     panels.forEach(panel => { panel.hidden = panel.dataset.cyberPanel !== name; });
+    if (name !== "password") {
+      const example = document.getElementById("cyberExamplePassword");
+      const toggle = document.getElementById("cyberPasswordToggle");
+      if (example && toggle) {
+        example.type = "password";
+        toggle.textContent = "Show";
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", "Show example password");
+      }
+    }
     if (focus) selected.focus();
   }
 
@@ -57,6 +67,17 @@
 
   // Values remain only in the password input; never submit, persist, log or echo them.
   const pwd = document.getElementById("cyberExamplePassword");
+  const pwdToggle = document.getElementById("cyberPasswordToggle");
+  function setPasswordVisibility(visible) {
+    pwd.type = visible ? "text" : "password";
+    pwdToggle.textContent = visible ? "Hide" : "Show";
+    pwdToggle.setAttribute("aria-pressed", String(visible));
+    pwdToggle.setAttribute("aria-label", visible ? "Hide example password" : "Show example password");
+  }
+  pwdToggle.addEventListener("click", () => {
+    setPasswordVisibility(pwd.type === "password");
+    pwd.focus();
+  });
   const pwdMeter = document.getElementById("cyberPasswordProgress");
   const pwdResult = document.getElementById("cyberPasswordResult");
 
@@ -87,11 +108,13 @@
     button.addEventListener("click", () => {
       pwd.value = button.dataset.cyberSample === "short" ? "hello123" :
         "river-blue-lantern-forest-72";
+      setPasswordVisibility(true);
       updatePasswordExample();
     });
   });
   document.getElementById("cyberPasswordClear").addEventListener("click", () => {
     pwd.value = "";
+    setPasswordVisibility(false);
     updatePasswordExample();
     pwd.focus();
   });
