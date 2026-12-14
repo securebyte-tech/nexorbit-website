@@ -99,6 +99,44 @@
 .brand-studio-summary{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:24px}
 .brand-studio-summary p{max-width:650px;font-size:.88rem;color:var(--muted)}
 .graphic-page .design-brand-note{font-size:.76rem;color:var(--muted);margin-top:18px}
+/* Logo and brand identity packages. Other design categories keep custom quotes. */
+.graphic-page .graphic-pricing-heading{max-width:740px}
+.graphic-page .graphic-pricing-heading .eyebrow{color:var(--cyan)}
+.graphic-page .graphic-pricing-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+.graphic-page .graphic-pricing-toolbar>p{max-width:610px;color:var(--muted);font-size:.83rem}
+.graphic-page .graphic-currency-control{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.graphic-page .graphic-currency-control>span{font-size:.8rem;color:var(--muted)}
+.graphic-page .graphic-currency-buttons{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.graphic-page .graphic-currency-buttons button{min-width:64px;min-height:44px;border:1px solid transparent;border-radius:8px;padding:10px 14px;background:transparent;color:var(--muted);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.graphic-page .graphic-currency-buttons button:hover{color:var(--text);border-color:var(--line)}
+.graphic-page .graphic-currency-buttons button[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#051422}
+.graphic-page .graphic-pricing-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+.graphic-page .graphic-pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.graphic-page .graphic-pricing-card{display:flex;flex-direction:column;min-width:0;padding:clamp(20px,2.2vw,28px);border:1px solid #24506f;border-radius:20px;background:linear-gradient(155deg,#0d2036,var(--panel))}
+.graphic-page .graphic-package-kicker{font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--cyan);margin-bottom:10px}
+.graphic-page .graphic-package-heading h3{font-size:clamp(1.55rem,2.4vw,1.9rem);line-height:1.2;letter-spacing:-.035em;margin-bottom:10px}
+.graphic-page .graphic-package-heading>p:last-child{min-height:4.8em;font-size:.86rem;line-height:1.6;color:var(--muted)}
+.graphic-page .graphic-package-price{display:grid;gap:6px;margin:22px 0;padding:18px 0;border-block:1px solid var(--line)}
+.graphic-page .graphic-price-label,.graphic-page .graphic-price-unit{font-size:.74rem;color:var(--muted)}
+.graphic-page .graphic-price-option{display:flex;align-items:baseline;gap:9px;font-family:"Space Grotesk",sans-serif;line-height:1.1}
+.graphic-page .graphic-price-option>span{font-size:.9rem;font-weight:500;color:var(--muted)}
+.graphic-page .graphic-price-option strong{font-size:clamp(2.2rem,3.8vw,3rem);font-weight:700;letter-spacing:-.045em;color:var(--text)}
+.graphic-page .graphic-pricing-section [hidden]{display:none}
+.graphic-page .graphic-package-scope{display:grid;gap:13px;list-style:none;padding:0;margin:0;font-size:.85rem;line-height:1.6;color:var(--muted)}
+.graphic-page .graphic-package-scope li{position:relative;padding-left:20px}
+.graphic-page .graphic-package-scope li::before{content:"✓";position:absolute;left:0;color:var(--cyan);font-weight:700}
+.graphic-page .graphic-package-scope strong{font-weight:600;color:var(--text)}
+.graphic-page .graphic-package-footer{display:grid;gap:18px;margin-top:auto;padding-top:26px}
+.graphic-page .graphic-package-timing{border-top:1px solid var(--line);padding-top:18px;font-size:.9rem}
+.graphic-page .graphic-package-timing span{display:block;color:var(--muted);font-size:.73rem;margin-bottom:3px}
+.graphic-page .graphic-package-timing strong{font-weight:600}
+.graphic-page .graphic-package-footer .btn{width:100%;padding:11px 13px;font-size:.84rem;text-align:center}
+.graphic-page .graphic-pricing-terms{display:grid;gap:12px;max-width:1040px;margin:26px auto 30px;color:var(--muted);font-size:.81rem}
+.graphic-page .graphic-pricing-terms strong{color:var(--text);font-weight:600}
+.graphic-page .graphic-custom-quote{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.graphic-page .graphic-custom-quote h3{font-size:1.2rem;line-height:1.3;margin-bottom:8px}
+.graphic-page .graphic-custom-quote p{max-width:750px;color:var(--muted);font-size:.85rem}
+.graphic-page .graphic-custom-quote .btn{flex-shrink:0;font-size:.85rem}
 body.design-modal-open{overflow:hidden}
 #designDialog{width:min(1100px,calc(100% - 36px));max-height:calc(100dvh - 36px);margin:auto;border:1px solid #2b526f;border-radius:20px;background:var(--bg);color:var(--text);padding:0;overflow:auto}
 #designDialog::backdrop{background:#010711dc;backdrop-filter:blur(8px)}
@@ -130,6 +168,10 @@ body.design-modal-open{overflow:hidden}
   .design-section-heading .design-section-note{max-width:580px;margin-top:18px}
   .brand-application-grid{gap:18px}
   .design-card-meta{flex-direction:column;gap:6px}
+  .graphic-page .graphic-pricing-toolbar{align-items:start;flex-direction:column;gap:16px}
+  .graphic-page .graphic-pricing-grid{grid-template-columns:1fr}
+  .graphic-page .graphic-package-heading>p:last-child{min-height:0}
+  .graphic-page .graphic-custom-quote{align-items:start;flex-direction:column;gap:20px}
 }
 @media(max-width:640px){
   .graphic-page .container{width:90%}
@@ -162,6 +204,12 @@ body.design-modal-open{overflow:hidden}
   .brand-system[data-theme="modern"] .brand-social-title{font-size:2.4rem}
   .brand-system[data-theme="bold"] .brand-social-title{font-size:2.6rem}
   .brand-studio-summary .btn{width:100%}
+  .graphic-page .graphic-currency-control{width:100%;justify-content:space-between;gap:8px}
+  .graphic-page .graphic-pricing-card{padding:22px 20px}
+  .graphic-page .graphic-package-heading h3{font-size:1.8rem}
+  .graphic-page .graphic-pricing-terms{font-size:.8rem}
+  .graphic-page .graphic-custom-quote{padding:22px 20px}
+  .graphic-page .graphic-custom-quote .btn{width:100%;padding-inline:12px}
   #designDialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px);border-radius:14px}
   .design-dialog-toolbar{padding:10px;gap:8px}
   .design-dialog-toolbar p{font-size:.65rem}

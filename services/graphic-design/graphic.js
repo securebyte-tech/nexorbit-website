@@ -2,6 +2,42 @@
 
 (() => {
   const byId = id => document.getElementById(id);
+  const pricingGrid = byId("graphicPricingGrid");
+  const currencyControl = byId("graphicCurrencyControl");
+  if (pricingGrid && currencyControl) {
+    const currencies = ["PKR", "USD"];
+    const buttons = Array.from(currencyControl.querySelectorAll("button[data-pricing-currency]"));
+    const prices = Array.from(pricingGrid.querySelectorAll("[data-price-currency]"));
+    const quoteLinks = Array.from(pricingGrid.querySelectorAll("a[data-package-quote]"));
+    const status = byId("graphicCurrencyStatus");
+    let selectedCurrency = null;
+
+    function setPricingCurrency(currency, announce = false) {
+      if (!currencies.includes(currency) || currency === selectedCurrency) return;
+      prices.forEach(price => {
+        price.hidden = price.dataset.priceCurrency !== currency;
+      });
+      buttons.forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.pricingCurrency === currency));
+      });
+      quoteLinks.forEach(link => {
+        const url = new URL(link.getAttribute("href"), window.location.href);
+        url.searchParams.set("currency", currency);
+        link.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
+      });
+      selectedCurrency = currency;
+      if (announce && status) status.textContent = `Showing ${currency} starting rates for all three packages.`;
+    }
+
+    if (buttons.length === currencies.length && prices.length && quoteLinks.length) {
+      buttons.forEach(button => {
+        button.addEventListener("click", () => setPricingCurrency(button.dataset.pricingCurrency, true));
+      });
+      setPricingCurrency("PKR");
+      currencyControl.hidden = false;
+    }
+  }
+
   const categoryLabels = {
     identity: "Logo Design & Brand Identity",
     social: "Social Media Design",
