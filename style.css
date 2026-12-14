@@ -584,3 +584,9 @@
 .social-external{color:var(--muted);font-size:.8rem}
 @media(max-width:480px){.footer-social-links{gap:8px}.footer-social-links a{padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){.footer-social-links a{transition:none}}
+
+/* Distinct spacing between Website category cards and their related demo projects. */
+.work-section #designCategoryGrid:not([hidden]){column-gap:24px;row-gap:24px}
+.work-section #designCategoryGrid:not([hidden]) + #workProjectGrid:not([hidden]){margin-top:28px}
+#serviceCategoryPreview:not([hidden]){column-gap:24px;row-gap:24px}
+@media(max-width:600px){.work-section #designCategoryGrid:not([hidden]){row-gap:20px}.work-section #designCategoryGrid:not([hidden]) + #workProjectGrid:not([hidden]){margin-top:24px}}

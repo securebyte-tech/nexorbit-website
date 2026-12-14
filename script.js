@@ -204,13 +204,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
         ["Landing Page", "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80", "A focused single page built around one goal, such as getting leads, promoting an offer or collecting sign-ups."],
 
-        ["Portfolio Website", "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80", "A personal or business portfolio that presents work, skills, projects and contact details."],
+        ["Portfolio Website", "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80", "A personal or business portfolio that presents work, skills, projects and contact details."],
 
-        ["E-commerce Website", "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80", "An online store with product listings, shopping features and clear paths to purchase."],
+        ["E-commerce Website", "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80", "An online store with product listings, shopping features and clear paths to purchase."],
 
-        ["Website Redesign", "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80", "Improving an existing website's layout, usability, mobile experience and visual style."],
+        ["Website Redesign", "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80", "Improving an existing website's layout, usability, mobile experience and visual style."],
 
-        ["Website Maintenance", "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80", "Updates, content changes, routine checks and small fixes to keep a website working well."]
+        ["Website Maintenance", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80", "Updates, content changes, routine checks and small fixes to keep a website working well."]
 
       ],
 
