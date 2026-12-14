@@ -16,6 +16,30 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
     const inquiryForm = document.getElementById("inquiryForm");
 
+    let activeDesignReference = null;
+
+    function clearDesignReference() {
+      activeDesignReference = null;
+      const field = document.getElementById("designReferenceField");
+      const input = document.getElementById("designReference");
+      if (field) field.hidden = true;
+      if (input) {
+        input.value = "";
+        input.disabled = true;
+      }
+    }
+
+    function getSelectedDesignReference() {
+      if (!activeDesignReference) return "";
+      const service = document.getElementById("projectService");
+      const category = document.getElementById("serviceCategory");
+      if (service.value !== "Graphic Design" || category.value !== activeDesignReference.category) {
+        clearDesignReference();
+        return "";
+      }
+      return activeDesignReference.label;
+    }
+
     function getInquiryMessage(forWhatsApp = false) {
 
       const name = document.getElementById("clientName").value.trim();
@@ -28,6 +52,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
       const timeline = document.getElementById("projectTimeline").value;
 
       const details = document.getElementById("projectDetails").value.trim();
+      const designReference = getSelectedDesignReference();
 
       const countryLabel = country === "International" ? "Foreigners" : country;
       const messageLines = [
@@ -43,6 +68,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
         `${forWhatsApp ? "*Service:*" : "Service:"} ${service}`,
         ...((document.getElementById("projectPackage")?.value && !document.getElementById("projectPackage")?.disabled) ? [`${forWhatsApp ? "*Package:*" : "Package:"} ${document.getElementById("projectPackage").value}`] : []),
         `${forWhatsApp ? "*Category:*" : "Category:"} ${category || "Not specified"}`,
+        ...(designReference ? [`${forWhatsApp ? "*Design reference:*" : "Design reference:"} ${designReference}`] : []),
         `${forWhatsApp ? "*Preferred timeline:*" : "Preferred timeline:"} ${timeline || "Flexible / not specified"}`,
         "",
         forWhatsApp ? "*Project details:*" : "Project details:",
@@ -148,21 +174,21 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
       "Graphic Design": [
 
-        ["Logo Design & Brand Identity", "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=80", "Logos, brand marks, color palettes and typography that give a business a consistent visual identity."],
+        ["Logo Design & Brand Identity", "/assets/graphic-design/orbit-goods.webp", "Logos, brand marks, color palettes and typography that give a business a consistent visual identity."],
 
-        ["Social Media Design", "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80", "Posts, stories, carousel graphics and cover designs for platforms such as Instagram and Facebook."],
+        ["Social Media Design", "/assets/graphic-design/ember-oak.webp", "Posts, stories, carousel graphics and cover designs for platforms such as Instagram and Facebook."],
 
-        ["Advertising & Ad Creatives", "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=80", "Promotional graphics for digital campaigns, product offers and paid advertisements."],
+        ["Advertising & Ad Creatives", "/assets/graphic-design/motion-club.webp", "Promotional graphics for digital campaigns, product offers and paid advertisements."],
 
-        ["Business Stationery", "https://images.unsplash.com/photo-1589330694653-ded6df03f754?auto=format&fit=crop&w=900&q=80", "Business cards, letterheads, envelopes and branded documents for a professional look."],
+        ["Business Stationery", "/assets/graphic-design/urbannest-stationery.webp", "Business cards, letterheads, envelopes and branded documents for a professional look."],
 
-        ["Print Design", "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80", "Flyers, brochures, posters, menus and pamphlets prepared for printing or digital sharing."],
+        ["Print Design", "/assets/graphic-design/form-journal.webp", "Flyers, brochures, posters, menus and pamphlets prepared for printing or digital sharing."],
 
-        ["YouTube & Content Graphics", "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=900&q=80", "Video thumbnails, channel banners, podcast covers and other graphics for creators."],
+        ["YouTube & Content Graphics", "/assets/graphic-design/framehouse-content.webp", "Video thumbnails, channel banners, podcast covers and other graphics for creators."],
 
-        ["Packaging & Label Design", "https://images.unsplash.com/photo-1669292618143-8e0337388811?auto=format&fit=crop&w=900&q=80", "Product boxes, packaging artwork and labels that help products look polished."],
+        ["Packaging & Label Design", "/assets/graphic-design/luma-botanics.webp", "Product boxes, packaging artwork and labels that help products look polished."],
 
-        ["Photo Editing & Image Manipulation", "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=900&q=80", "Image cleanup, retouching, background removal and creative edits for professional visuals."]
+        ["Photo Editing & Image Manipulation", "/assets/graphic-design/still-object.webp", "Image cleanup, retouching, background removal and creative edits for professional visuals."]
 
       ],
 
@@ -296,6 +322,16 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
         });
 
+        if (service === "Graphic Design") {
+          const note = document.createElement("span");
+          note.className = "concept";
+          note.textContent = "Concept project · AI-assisted";
+          img.alt = category + " — fictional concept example";
+          img.width = 1536;
+          img.height = 1024;
+          info.append(note);
+        }
+
         info.append(heading, paragraph, choose);
 
         card.append(img, info);
@@ -414,6 +450,16 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
         paragraph.textContent = description;
 
+        if (serviceName === "Graphic Design") {
+          const note = document.createElement("span");
+          note.className = "concept";
+          note.textContent = "Concept project · AI-assisted";
+          img.alt = name + " — fictional concept example";
+          img.width = 1536;
+          img.height = 1024;
+          info.append(note);
+        }
+
         info.append(heading, paragraph);
 
         card.append(img, info);
@@ -504,6 +550,81 @@ document.getElementById("year").textContent = new Date().getFullYear();
    serviceSelect.value = selectedService;
    serviceSelect.dispatchEvent(new Event("change"));
  }
+}
+
+// Apply a valid category after the service has populated its dependent options.
+// Portfolio references are recognized concepts, never arbitrary URL text.
+{
+  const params = new URLSearchParams(window.location.search);
+  const requestedService = params.get("service");
+  const requestedCategory = params.get("category");
+  const requestedProject = params.get("project");
+  const categoryIsValid = params.getAll("category").length === 1 &&
+    requestedService && projectService.value === requestedService &&
+    Array.from(serviceCategory.options).some(option => option.value && option.value === requestedCategory);
+
+  if (categoryIsValid) {
+    serviceCategory.value = requestedCategory;
+    serviceCategory.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  const designReferences = {
+    "orbit-goods": { category: "Logo Design & Brand Identity", label: "Orbit Goods — logo & identity concept" },
+    "ember-oak": { category: "Social Media Design", label: "Ember & Oak — social campaign concept" },
+    "motion-club": { category: "Advertising & Ad Creatives", label: "Motion Club — ad campaign concept" },
+    "urbannest-stationery": { category: "Business Stationery", label: "UrbanNest — stationery concept" },
+    "form-journal": { category: "Print Design", label: "Form Journal — editorial concept" },
+    "framehouse-content": { category: "YouTube & Content Graphics", label: "FrameHouse — content graphics concept" },
+    "luma-botanics": { category: "Packaging & Label Design", label: "Luma Botanics — packaging concept" },
+    "still-object": { category: "Photo Editing & Image Manipulation", label: "Still Object — photo composition concept" },
+    "urbannest-natural": { category: "Logo Design & Brand Identity", label: "UrbanNest — natural brand direction" },
+    "urbannest-modern": { category: "Logo Design & Brand Identity", label: "UrbanNest — modern brand direction" },
+    "urbannest-bold": { category: "Logo Design & Brand Identity", label: "UrbanNest — bold brand direction" }
+  };
+
+  const reference = params.getAll("project").length === 1 && Object.hasOwn(designReferences, requestedProject)
+    ? designReferences[requestedProject]
+    : null;
+
+  if (categoryIsValid && requestedService === "Graphic Design" && reference && reference.category === requestedCategory) {
+    activeDesignReference = reference;
+
+    const field = document.createElement("div");
+    field.id = "designReferenceField";
+    field.className = "field full";
+    const label = document.createElement("label");
+    label.htmlFor = "designReference";
+    label.textContent = "Design reference (optional)";
+    const input = document.createElement("input");
+    input.id = "designReference";
+    input.name = "designReference";
+    input.type = "text";
+    input.readOnly = true;
+    input.value = reference.label;
+    input.setAttribute("aria-describedby", "designReferenceNote");
+    const note = document.createElement("p");
+    note.id = "designReferenceNote";
+    note.className = "form-note";
+    note.textContent = "Concept example selected from our portfolio. Describe the design you need below.";
+    const actions = document.createElement("div");
+    actions.className = "form-actions";
+    const clear = document.createElement("button");
+    clear.id = "clearDesignReference";
+    clear.type = "button";
+    clear.className = "btn btn-outline";
+    clear.textContent = "Remove reference";
+    clear.addEventListener("click", () => {
+      clearDesignReference();
+      serviceCategory.focus();
+    });
+    actions.append(clear);
+    field.append(label, input, note, actions);
+    serviceCategoryField.after(field);
+
+    projectService.addEventListener("change", clearDesignReference);
+    serviceCategory.addEventListener("change", clearDesignReference);
+    inquiryForm.addEventListener("reset", clearDesignReference);
+  }
 }
 
 // Display package preference only when arriving from a valid service package link.
