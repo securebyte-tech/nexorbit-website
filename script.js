@@ -16,6 +16,10 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
     const inquiryForm = document.getElementById("inquiryForm");
 
+    const brandIdentityCategory = "Logo Design & Brand Identity";
+    const packageOptions = ["Starter", "Professional", "Enterprise"];
+    const currencyOptions = ["PKR", "USD"];
+    let packageServiceScope = "";
     let activeDesignReference = null;
 
     function clearDesignReference() {
@@ -40,6 +44,41 @@ document.getElementById("year").textContent = new Date().getFullYear();
       return activeDesignReference.label;
     }
 
+    function syncPackagePreference() {
+      const field = document.getElementById("projectPackageField");
+      const select = document.getElementById("projectPackage");
+      if (!field || !select) return;
+      const service = document.getElementById("projectService").value;
+      const category = document.getElementById("serviceCategory").value;
+      const available = service === packageServiceScope &&
+        (service !== "Graphic Design" || category === brandIdentityCategory);
+      field.hidden = !available;
+      select.disabled = !available;
+      if (!available || !packageOptions.includes(select.value)) select.value = "";
+    }
+
+    function getSelectedPackage() {
+      syncPackagePreference();
+      const select = document.getElementById("projectPackage");
+      return select && !select.disabled ? select.value : "";
+    }
+
+    function syncCurrencyPreference(clear = false) {
+      const field = document.getElementById("projectCurrencyField");
+      const select = document.getElementById("projectCurrency");
+      if (!field || !select) return;
+      const available = document.getElementById("projectService").value === "Graphic Design";
+      field.hidden = !available;
+      select.disabled = !available;
+      if (clear || !available || !currencyOptions.includes(select.value)) select.value = "";
+    }
+
+    function getPreferredCurrency() {
+      syncCurrencyPreference();
+      const select = document.getElementById("projectCurrency");
+      return select && !select.disabled ? select.value : "";
+    }
+
     function getInquiryMessage(forWhatsApp = false) {
 
       const name = document.getElementById("clientName").value.trim();
@@ -53,6 +92,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
       const details = document.getElementById("projectDetails").value.trim();
       const designReference = getSelectedDesignReference();
+      const selectedPackage = getSelectedPackage();
+      const preferredCurrency = getPreferredCurrency();
 
       const countryLabel = country === "International" ? "Foreigners" : country;
       const messageLines = [
@@ -66,9 +107,10 @@ document.getElementById("year").textContent = new Date().getFullYear();
         `${forWhatsApp ? "*Country:*" : "Country:"} ${countryLabel}`,
         "",
         `${forWhatsApp ? "*Service:*" : "Service:"} ${service}`,
-        ...((document.getElementById("projectPackage")?.value && !document.getElementById("projectPackage")?.disabled) ? [`${forWhatsApp ? "*Package:*" : "Package:"} ${document.getElementById("projectPackage").value}`] : []),
+        ...(selectedPackage ? [`${forWhatsApp ? "*Package:*" : "Package:"} ${selectedPackage}`] : []),
         `${forWhatsApp ? "*Category:*" : "Category:"} ${category || "Not specified"}`,
         ...(designReference ? [`${forWhatsApp ? "*Design reference:*" : "Design reference:"} ${designReference}`] : []),
+        ...(preferredCurrency ? [`${forWhatsApp ? "*Preferred currency:*" : "Preferred currency:"} ${preferredCurrency}`] : []),
         `${forWhatsApp ? "*Preferred timeline:*" : "Preferred timeline:"} ${timeline || "Flexible / not specified"}`,
         "",
         forWhatsApp ? "*Project details:*" : "Project details:",
@@ -542,25 +584,26 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
     });
 
-// Preselect a recognized service when arriving from a service page.
-{
- const selectedService = new URLSearchParams(window.location.search).get("service");
- const serviceSelect = document.getElementById("projectService");
- if (selectedService && serviceSelect && Array.from(serviceSelect.options).some(option => option.value === selectedService)) {
-   serviceSelect.value = selectedService;
-   serviceSelect.dispatchEvent(new Event("change"));
- }
-}
-
-// Apply a valid category after the service has populated its dependent options.
-// Portfolio references are recognized concepts, never arbitrary URL text.
+// Prefill only single, recognized URL values. User changes never reapply the URL.
 {
   const params = new URLSearchParams(window.location.search);
-  const requestedService = params.get("service");
-  const requestedCategory = params.get("category");
-  const requestedProject = params.get("project");
-  const categoryIsValid = params.getAll("category").length === 1 &&
-    requestedService && projectService.value === requestedService &&
+  const singleParam = name => {
+    const values = params.getAll(name);
+    return values.length === 1 ? values[0] : "";
+  };
+  const requestedService = singleParam("service");
+  const requestedCategory = singleParam("category");
+  const requestedProject = singleParam("project");
+  const requestedPackage = singleParam("package");
+  const serviceIsValid = Array.from(projectService.options).some(option => option.value && option.value === requestedService);
+
+  if (serviceIsValid) {
+    projectService.value = requestedService;
+    projectService.dispatchEvent(new Event("change"));
+  }
+
+  // Apply a category only after the recognized service has populated its options.
+  const categoryIsValid = serviceIsValid &&
     Array.from(serviceCategory.options).some(option => option.value && option.value === requestedCategory);
 
   if (categoryIsValid) {
@@ -568,6 +611,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     serviceCategory.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
+  // Portfolio references are recognized concepts, never arbitrary URL text.
   const designReferences = {
     "orbit-goods": { category: "Logo Design & Brand Identity", label: "Orbit Goods — logo & identity concept" },
     "ember-oak": { category: "Social Media Design", label: "Ember & Oak — social campaign concept" },
@@ -582,7 +626,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     "urbannest-bold": { category: "Logo Design & Brand Identity", label: "UrbanNest — bold brand direction" }
   };
 
-  const reference = params.getAll("project").length === 1 && Object.hasOwn(designReferences, requestedProject)
+  const reference = Object.hasOwn(designReferences, requestedProject)
     ? designReferences[requestedProject]
     : null;
 
@@ -621,22 +665,23 @@ document.getElementById("year").textContent = new Date().getFullYear();
     field.append(label, input, note, actions);
     serviceCategoryField.after(field);
 
-    projectService.addEventListener("change", clearDesignReference);
-    serviceCategory.addEventListener("change", clearDesignReference);
-    inquiryForm.addEventListener("reset", clearDesignReference);
   }
-}
 
-// Display package preference only when arriving from a valid service package link.
-{
-  const params = new URLSearchParams(window.location.search);
-  const requestedService = params.get("service");
-  const requestedPackage = params.get("package");
-  const allowedPackages = ["Starter", "Professional", "Enterprise"];
+  // Package preferences remain tied to the linked service. Graphic Design
+  // packages apply only to logo and brand identity work.
   const allowedServices = ["Web Development", "Graphic Design", "Software Development", "AI Automation", "Cybersecurity", "IT Support"];
-  const service = document.getElementById("projectService");
-  if (service && allowedServices.includes(requestedService) && service.value === requestedService && allowedPackages.includes(requestedPackage)) {
+  if (serviceIsValid && allowedServices.includes(requestedService) && packageOptions.includes(requestedPackage)) {
+    packageServiceScope = requestedService;
+
+    // Older package links omitted the category. Do not replace an explicit
+    // valid category, or infer one from ambiguous duplicate category values.
+    if (requestedService === "Graphic Design" && !categoryIsValid && params.getAll("category").length <= 1) {
+      serviceCategory.value = brandIdentityCategory;
+      serviceCategory.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
     const field = document.createElement("div");
+    field.id = "projectPackageField";
     field.className = "field full";
     const label = document.createElement("label");
     label.htmlFor = "projectPackage";
@@ -644,7 +689,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
     const select = document.createElement("select");
     select.id = "projectPackage";
     select.name = "projectPackage";
-    ["", ...allowedPackages].forEach(value => {
+    select.setAttribute("aria-describedby", "projectPackageNote");
+    ["", ...packageOptions].forEach(value => {
       const option = document.createElement("option");
       option.value = value;
       option.textContent = value || "Not specified";
@@ -652,15 +698,63 @@ document.getElementById("year").textContent = new Date().getFullYear();
     });
     select.value = requestedPackage;
     const note = document.createElement("p");
+    note.id = "projectPackageNote";
     note.className = "form-note";
-    note.textContent = "Your package is a scope preference, not a confirmed quotation.";
+    note.textContent = requestedService === "Graphic Design"
+      ? "These packages cover Logo Design & Brand Identity. Your selection is a scope preference, not a confirmed quotation."
+      : "Your package is a scope preference, not a confirmed quotation.";
     field.append(label, select, note);
-    service.closest(".field").after(field);
-    service.addEventListener("change", () => {
-      const valid = service.value === requestedService;
-      field.hidden = !valid;
-      select.disabled = !valid;
-      if (!valid) select.value = "";
-    });
+    projectService.closest(".field").after(field);
+    syncPackagePreference();
   }
+
+  // Currency is optional for every Graphic Design category, independent of
+  // country and package choice. Only a currency code is carried into messages.
+  const currencyField = document.createElement("div");
+  currencyField.id = "projectCurrencyField";
+  currencyField.className = "field full";
+  const currencyLabel = document.createElement("label");
+  currencyLabel.htmlFor = "projectCurrency";
+  currencyLabel.textContent = "Preferred currency (optional)";
+  const currencySelect = document.createElement("select");
+  currencySelect.id = "projectCurrency";
+  currencySelect.name = "projectCurrency";
+  currencySelect.setAttribute("aria-describedby", "projectCurrencyNote");
+  ["", ...currencyOptions].forEach(value => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value || "Not specified";
+    currencySelect.append(option);
+  });
+  const currencyNote = document.createElement("p");
+  currencyNote.id = "projectCurrencyNote";
+  currencyNote.className = "form-note";
+  currencyNote.textContent = "Choose your preferred currency for a Graphic Design quotation.";
+  currencyField.append(currencyLabel, currencySelect, currencyNote);
+  serviceCategoryField.after(currencyField);
+
+  const requestedCurrency = singleParam("currency");
+  if (serviceIsValid && requestedService === "Graphic Design" && currencyOptions.includes(requestedCurrency)) {
+    currencySelect.value = requestedCurrency;
+  }
+  syncCurrencyPreference();
+
+  projectService.addEventListener("change", () => {
+    clearDesignReference();
+    syncPackagePreference();
+    syncCurrencyPreference(true);
+  });
+  serviceCategory.addEventListener("change", () => {
+    clearDesignReference();
+    syncPackagePreference();
+  });
+  inquiryForm.addEventListener("reset", () => {
+    clearDesignReference();
+    // Synchronize in the next task, after the browser resets form controls.
+    setTimeout(() => {
+      updateServiceCategories();
+      syncPackagePreference();
+      syncCurrencyPreference(true);
+    }, 0);
+  });
 }
