@@ -67,7 +67,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
       const field = document.getElementById("projectCurrencyField");
       const select = document.getElementById("projectCurrency");
       if (!field || !select) return;
-      const available = document.getElementById("projectService").value === "Graphic Design";
+      const available = ["Graphic Design", "Web Development"].includes(document.getElementById("projectService").value);
       field.hidden = !available;
       select.disabled = !available;
       if (clear || !available || !currencyOptions.includes(select.value)) select.value = "";
@@ -708,7 +708,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     syncPackagePreference();
   }
 
-  // Currency is optional for every Graphic Design category, independent of
+  // Currency is optional for Graphic Design and Web Development, independent of
   // country and package choice. Only a currency code is carried into messages.
   const currencyField = document.createElement("div");
   currencyField.id = "projectCurrencyField";
@@ -729,12 +729,12 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const currencyNote = document.createElement("p");
   currencyNote.id = "projectCurrencyNote";
   currencyNote.className = "form-note";
-  currencyNote.textContent = "Choose your preferred currency for a Graphic Design quotation.";
+  currencyNote.textContent = "Choose the preferred currency for your Graphic Design or Web Development quotation.";
   currencyField.append(currencyLabel, currencySelect, currencyNote);
   serviceCategoryField.after(currencyField);
 
   const requestedCurrency = singleParam("currency");
-  if (serviceIsValid && requestedService === "Graphic Design" && currencyOptions.includes(requestedCurrency)) {
+  if (serviceIsValid && ["Graphic Design", "Web Development"].includes(requestedService) && currencyOptions.includes(requestedCurrency)) {
     currencySelect.value = requestedCurrency;
   }
   syncCurrencyPreference();
